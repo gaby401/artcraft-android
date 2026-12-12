@@ -188,6 +188,10 @@ source "$ROOT/lib/packaging.sh"
 
 # 1. Resolve app catalog metadata
 resolve_app_catalog "$APP"
+if [[ "$APP" == "earthcraft" ]]; then
+    APPNAME="GENESIS"
+    PACKAGENAME="com.gaby401.genesis"
+fi
 if [[ -n "$APPNAME" ]]; then TITLE="$APPNAME"; fi
 
 # 2. Toolchain and SDK/NDK bootstrap
