@@ -32,7 +32,7 @@ resolve_app_catalog() {
         capsulecraft) TITLE="CapsuleCraft" ;;
         humanmotioncraft) TITLE="HumanMotionCraft" ;;
         rustgis) TITLE="RustGIS" ;;
-        earthcraft) TITLE="EarthCraft" ;;
+        earthcraft) TITLE="GENESIS" ;;
         mapcraft) TITLE="MapCraft" ;;
         prowave) TITLE="ProWave" ;;
         transit) TITLE="Transit" ;;
@@ -86,8 +86,8 @@ resolve_app_catalog() {
         REPO="https://github.com/opengeos/RustGIS.git"
         APP_ORIGIN="https://github.com/opengeos/RustGIS"
     elif [[ "$app" == "earthcraft" ]]; then
-        REPO="https://github.com/therichronicles/EarthCraft.git"
-        APP_ORIGIN="https://github.com/therichronicles/EarthCraft"
+        REPO="https://github.com/gaby401/EarthCraft.git"
+        APP_ORIGIN="https://github.com/gaby401/EarthCraft"
     elif [[ "$app" == "mapcraft" ]]; then
         REPO="https://github.com/bearlikelion/MapCraft.git"
         APP_ORIGIN="https://github.com/bearlikelion/MapCraft"
@@ -125,7 +125,10 @@ resolve_app_catalog() {
 
     # Repositories whose releases either lack tags or require specific branches
     case "$app" in
-        earthcraft|prowave|transit|rustgis|mapcraft|anicraft|solidcraft|pcbcraft)
+        earthcraft)
+            BUILD_SOURCE="genesis-sandbox"
+            ;;
+        prowave|transit|rustgis|mapcraft|anicraft|solidcraft|pcbcraft)
             if [[ "$BUILD_SOURCE" == "stable" ]]; then
                 BUILD_SOURCE="main"
             fi
