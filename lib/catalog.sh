@@ -126,7 +126,7 @@ resolve_app_catalog() {
     # Repositories whose releases either lack tags or require specific branches
     case "$app" in
         earthcraft)
-            BUILD_SOURCE="genesis-sandbox"
+            BUILD_SOURCE="genesis-alpha2"
             ;;
         prowave|transit|rustgis|mapcraft|anicraft|solidcraft|pcbcraft)
             if [[ "$BUILD_SOURCE" == "stable" ]]; then
